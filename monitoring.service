@@ -1,0 +1,16 @@
+[Unit]
+Description=Run monitoring for test process
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/monitor.sh
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/log /var/lib/monitoring
+
+[Install]
+WantedBy=multi-user.target
